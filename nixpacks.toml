@@ -1,0 +1,21 @@
+# Nixpacks configuration for Coolify deployment
+# This file tells Coolify how to build and run the application
+
+[phases.setup]
+aptPkgs = ["nodejs", "npm"]
+
+[phases.build]
+cmds = [
+  "npm install",
+  "npm run build"
+]
+
+[start]
+cmd = "npm start"
+
+[variables]
+NODE_ENV = "production"
+PORT = "3000"
+
+[build.env]
+NODE_ENV = "production"
